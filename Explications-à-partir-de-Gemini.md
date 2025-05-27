@@ -220,3 +220,163 @@ subgraph STL_STEPCreateGrid3D_compute [compute method for STL_STEPCreateGrid3D]
         O13 --> O_EndLoopGroup[End Group Loop]
     end
 ```
+# User-Configurable Processing Parameters
+
+Okay, I've reviewed the `fillPostInputConfigurationDialog` methods for each of the processing steps in your plugin. Here's a breakdown of the parameters that users can set, presented in Markdown format:
+
+
+1. **STL_STEPCreateGrid3D** (Créer une grille 3D à partir d'un nuage de points)
+
+* Spatial resolution (_grid_resolution):
+  * Type: Double
+  * Description: 3d Grid: spatial resolution. Defines the size of each voxel in the grid.
+  * Unit: [m]
+  * Range: 0.0001 to 2.0
+  * Decimals: 4
+  * Default: 0.2
+
+2. STL_StepFilterGrid3D (Filtre une grille 3D selon ses voisins)
+
+* Nombre ligne et colonne de voisin à comparer à la cellule courante (_neighbours):
+  * Type: Integer
+  * Description: Specifies the size of the 2D neighborhood (in the X and Y dimensions of grid slices) around a cell to check if the current cell is a local maximum.
+  * Range: 1 to 100
+  * Default: 1
+
+3. STL_StepFilterGrid3DByValue (Filtre une grille 3D selon un seuil fixe)
+
+* Fixed threshold (_thresh):
+  * Type: Integer
+  * Description: Seuil fixe. Grid cells with values below this threshold will be filtered out (typically set to 0).
+  * Range: 0 to std::numeric_limits<int>::max()
+  * Default: 10
+
+4. STL_StepFilterByRatio (Filtre une grille 3D - based on ray consistency)
+
+* Ratio threshold (_ratio_thresh):
+  * Type: Double
+  * Description: Si le ratio calculé est inférieur à celui-ci toutes les valeurs du point sont supprimées, sinon les valeurs ayant eu le moins de votes cumulés sont supprimées. Voir la description de l'étape pour plus d'explication. (This refers to a ratio comparing votes from opposite ray directions).
+  * Range: 0.0001 to 100.0
+  * Decimals: 4
+  * Default: 2.0
+
+5. STL_StepExtractCurvesFromGrid3D (Créer des courbes caractéristiques dans une grille 3D)
+
+* Nombre d'arbre recherché (_nSnakesMax):
+  * Type: Integer
+  * Description: Renseignez le nombre d'arbre qu'il existe dans la scène. (The number of characteristic curves/snakes the algorithm should attempt to find).
+  * Range: 1 to 100000
+  * Default: 1
+* Hauteur maximum de l'arbre (_treeHeightMaximum):
+  * Type: Double
+  * Description: Maximum expected height of a tree/curve.
+  * Unit: [m]
+  * Range: 0 to 99999999
+  * Decimals: 3
+  * Default: 30.0
+* Longueur minimum de la courbe (_longueurMin):
+  * Type: Double
+  * Description: Indiquez la longueur minimum d'une courbe. Si une courbe n'a pas la longueur requise elle n'apparaitra pas dans les résultats.
+  * Range: 0 to 100
+  * Decimals: 2
+  * Default: 1.0
+* Hauteur minimum des graines (_minHeightForMaximumSearch):
+  * Type: Double
+  * Description: Définissez la hauteur minimum à partir du sol où la recherche à le droit de débuter. (Minimum height above ground for initial seed point search).
+  * Unit: [m]
+  * Range: 1e-06 to 100
+  * Decimals: 6
+  * Default: 1.1
+* Hauteur maximum des graines (_maxHeightForMaximumSearch):
+  * Type: Double
+  * Description: Définissez la hauteur maximum à partir du sol où la recherche à le droit de débuter. (Maximum height above ground for initial seed point search).
+  * Unit: [m]
+  * Range: 1e-06 to 100
+  * Decimals: 6
+  * Default: 2.0
+* Advanced Mode Parameters (Mode avancée):
+  * Energie des contours actifs:
+    * Alpha (_alpha):
+      * Type: Double
+      * Description: Joue sur l'élasticité de la courbe. Plus "Alpha" est petit et plus la courbe est élastique. (Controls elasticity).
+      * Range: 1e-06 to 100
+      * Decimals: 6
+      * Default: 1.5
+    * Beta (_beta):
+      * Type: Double
+      * Description: Joue sur la flexion de la courbe. Si "Beta" est grand la courbe sera plus lisse et si il est petit il permet à la courbe de former des vagues. (Controls stiffness/bending).
+      * Range: 1e-06 to 100
+      * Decimals: 6
+      * Default: 1.5
+    * Gamma (_gama):
+      * Type: Double
+      * Description: Joue sur l'attraction des maxima. Plus "Gamma" est fort et plus la courbe est attirée par les forts maxima. (Controls attraction to image features/maxima).
+      * Range: 1e-06 to 100
+      * Decimals: 6
+      * Default: 1.3
+  * Initialisation de la recherche des maxima:
+    * Nombre de points minimum d'un cercle (_minValueForGrid3DMaxima):
+      * Type: Integer
+Description: Indiquez le nombre de points minimum qu'un cercle doit avoir pour être considéré comme maxima par l'algorithme de recherche. (Minimum value a grid cell must have to be considered an initial maximum).
+Range: 1 to 100000
+Default: 10
+Taille de fenêtre d'analyse des maxima locaux (_grid3DMaximaNeighbourhoodSize):
+Type: Integer
+Description: Lors de l'initialisation l'algorithme recherche tous les maxima locaux. Si deux maxima sont contenus dans la fenêtre d'analyse le plus grand des deux (ou si ils sont égaux : le premier trouvé) est gardé en mémoire. La valeur indiquée représente le nombre de cellules. Plus cette valeur est grande et plus les maxima seront rassemblés. (Neighborhood size for local maxima detection).
+Range: 1 to 100000
+Default: 1
+Croissance des contours actifs:
+Vitesse de croissance (_growCoeff):
+Type: Double
+Description: Choix entre vitesse et précision. Augmenter la valeur si vous souhaitez que le traitement aille plus vite cependant il sera moins précis. (Growth speed coefficient).
+Range: 1e-06 to 100
+Decimals: 6
+Default: 1.0
+Angle du cone de recherche (_angleConeRecherche):
+Type: Double
+Description: Angle of the search cone for growing the active contour.
+Unit: [°]
+Range: 5 to 80
+Decimals: 4
+Default: 20.0
+Longueur du cone de recherche (_tailleConeRechercheCm):
+Type: Double
+Description: Length of the search cone.
+Unit: [cm]
+Range: 0.0001 to 99999
+Decimals: 4
+Default: 10.0
+Seuil de fiabilité (_seuilSigmaL1):
+Type: Double
+Description: Représente la fiabilité de la croissance entre 0 et 1. Si le calcul de la fiabilité est inférieur à cette valeur l'algorithme arrête la croissance de la courbe courante. La fiabilité est par exemple réduite lors d'un départ de branchaison. (Reliability threshold for curve growth, 0 to 1).
+Range: 0 to 1
+Decimals: 4
+Default: 0.75
+Optimisation:
+Nombre de pas d'optimisation maximum (_nIterMaxOptim):
+Type: Integer
+Description: Indiquez une valeur forte pour que l'algorithme est assez de temps pour optimiser la forme de la courbe. Evitez une valeur trop forte afin d'arrêtez l'optimisation dans un temps raisonable. (Maximum iterations for curve shape optimization).
+Range: 0 to 99999999
+Default: 1000
+Vitesse d'optimisation (_timeStep):
+Type: Double
+Description: Choix entre vitesse et précision. Augmenter la valeur si vous souhaitez que le traitement aille plus vite cependant il sera moins précis. (Optimization speed/time step).
+Range: 1e-06 to 100
+Decimals: 6
+Default: 0.001
+Seuil de mouvement (_threshGradMove):
+Type: Double
+Description: Représente la différence entre deux optimisations de la courbe. Si cette différence est inférieur au seuil indiqué l'algorithme arrête l'optimisation de la courbe courante. (Movement threshold to stop optimization).
+Range: 0.0000001 to 1
+Decimals: 7
+Default: 0.001
+Recherche de fourches:
+Active (_forkSearchActive):
+Type: Boolean
+Description: Active ou non la recherche de fourches. (Activates/deactivates fork search).
+Default: false
+Nombre de niveau de fourches par arbre (_nForkLevels):
+Type: Integer
+Description: Représente le nombre de niveau de fourches à rechercher par arbre. Un niveau plus élevé peut rendre le calcul incroyablement long dépendamment du nombre de fourches et des fourches potentielles à différents niveaux. (Number of fork levels to search per tree).
+Range: 1 to 3
+Default: 1
