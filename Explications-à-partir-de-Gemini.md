@@ -1,3 +1,42 @@
+
+## Code dependencies
+
+It looks like you're working on a plugin, likely for the Computree framework, and want to identify its external dependencies. Based on the include statements in the provided files, here are the main dependencies that would be required to compile and run this pluginsteplight code:
+
+1. **Computree Framework/SDK**:
+
+* _Evidence_: Numerous includes like `ct_abstractstepplugin.h`, `ct_itemdrawable/ct_grid3d.h`, ct_step/abstract/ct_abstractstep.h, ct_global/ct_context.h, ct_log/ct_logmanager.h, pluginentryinterface.h (from stl_pluginentry.h), and loginterface.h (from step/stl_stepcreategrid3d.cpp).
+* _Description_: This is the primary and most significant dependency. Your plugin is designed to extend this framework, relying on its core classes, data structures, and plugin architecture.
+
+2. **Qt Framework**:
+
+* _Evidence_: Usage of QString, Q_OBJECT, Q_PLUGIN_METADATA, Q_INTERFACES, QList, qDebug(), tr(), QtConcurrent, etc.
+* _Description_: Qt is a cross-platform application framework widely used for GUI development, but also for its core utilities like string manipulation, collections, and in this case, the plugin system (Q_EXPORT_PLUGIN2 or Q_PLUGIN_METADATA).
+
+3. **Eigen Library:**
+
+* _Evidence_: Usage of Eigen::Vector3d, Eigen::MatrixXd (implicitly, as seen in type aliases like Vec3d in stl_stepcreategrid3d.cpp and directly in stl_openactivecontours.hpp).
+* _Description_: Eigen is a C++ template library for linear algebra: matrices, vectors, numerical solvers, and related algorithms.
+
+4. **OpenCV Library:**
+
+* _Evidence_: The include #include "opencv2/core/mat.hpp" in stl_grid3d.hpp.
+* _Description_: OpenCV (Open Source Computer Vision Library) is an extensive library for computer vision and machine learning tasks. Here, at least its core module (for cv::Mat-like structures, though it's not directly used in the provided snippet of stl_grid3d.hpp but its inclusion suggests potential use or past use) is being included.
+
+5. **OpenMP (Compiler Support):**
+
+* Evidence: #include <omp.h> in step/stl_stepcreategrid3d.cpp.
+* Description: OpenMP is an API for shared-memory parallel programming. This isn't a library you typically "install" separately in the same way as Qt or OpenCV, but rather a feature that needs to be supported and enabled by your C++ compiler (e.g., via compiler flags like -fopenmp for GCC/Clang).
+
+In summary, to build this plugin, a development environment would need:
+
+A C++ compiler (with OpenMP support).
+The Computree SDK/development files.
+The Qt development libraries.
+The Eigen library headers.
+The OpenCV development libraries (at least the core module).
+The C++ Standard Library (providing <vector>, <thread>, <future>, etc.) is assumed to be part of any standard C++ development setup.
+
 ## Execution Flow Explanation
 
 **Step Execution (Example: STL_STEPCreateGrid3D):**
