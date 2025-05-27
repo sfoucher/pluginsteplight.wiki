@@ -1,5 +1,5 @@
 
-## Code dependencies
+# Code dependencies
 
 It looks like you're working on a plugin, likely for the Computree framework, and want to identify its external dependencies. Based on the include statements in the provided files, here are the main dependencies that would be required to compile and run this pluginsteplight code:
 
@@ -37,7 +37,7 @@ The Eigen library headers.
 The OpenCV development libraries (at least the core module).
 The C++ Standard Library (providing <vector>, <thread>, <future>, etc.) is assumed to be part of any standard C++ development setup.
 
-## Execution Flow Explanation
+# Execution Flow Explanation
 
 **Step Execution (Example: STL_STEPCreateGrid3D):**
 
@@ -150,7 +150,7 @@ This is a detailed breakdown of the `compute` method for the `STL_STEPCreateGrid
 This flow illustrates how the plugin integrates with the framework, registers its capabilities, and executes complex data processing tasks, including parallel computation for performance.
 
 
-## Fonctionnement général
+# Fonctionnement général
 
 ```mermaid
   flowchart TD
