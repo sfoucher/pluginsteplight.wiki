@@ -1,5 +1,44 @@
 ## Execution Flow Explanation
 
+**Step Execution (Example: STL_STEPCreateGrid3D):**
+
+When the user or the framework decides to execute a specific step (e.g., STL_STEPCreateGrid3D):
+* createNewInstance(): A new instance of the step is created.
+* declareInputModels(): The step declares its required inputs.
+* declareOutputModels(): The step declares its expected outputs.
+* fillPostInputConfigurationDialog(): If the step has parameters, this method populates a configuration dialog.
+* compute(): This is the core method where the actual processing logic resides.
+
+STL_STEPCreateGrid3D::compute(): This is the core method where the actual processing logic resides.
+
+This is a detailed breakdown of the `compute()` method for the `STL_STEPCreateGrid3D` step:
+
+*   **Loop through Input Groups:** The method iterates over `CT_StandardItemGroup` instances provided as input.
+*   **Get Inputs:** Retrieves the `PointCloud` and `NormalCloud` from the current group.
+*   **Calculate Bounding Box:** Calls `inPointCloud->boundingBox()` (a method of `CT_AbstractItemDrawableWithPointCloud`, part of the Computree framework) to determine the spatial extent of the input.
+*   **Setup Multithreading:** Prepares for parallel processing using `std::async`.
+*   **Launch Async Tasks (Loop):** For subsets of the input points, asynchronous tasks are launched.
+    *   **Inside each `std::async` lambda (executed in a separate thread):**
+        *   `STL_Grid3D<DataT>::createGrid3DFromXYZCoords()`: Creates a grid to store "vote" counts and another for ray lengths.
+        *   `new STL_Grid3DBeamVisitor(votes_grid)`: A `STL_Grid3DBeamVisitor` is created to modify the vote grid.
+        *   `new STL_Grid3DWooTraversalAlgorithm(...)`: An instance of `STL_Grid3DWooTraversalAlgorithm` is set up for ray tracing.
+        *   **Loop through points in the subset:**
+            *   `STL_Grid3DWooTraversalAlgorithm::compute()`: Traces rays.
+                *   `STL_Grid3DBeamVisitor::visit()`: Increments cell values in the vote grid (`votes_grid->addValueAtIndex()`, a method from `STL_Grid3D` or its base `CT_Grid3D`).
+                *   The `ray_length_grid` is also updated (`ray_length_grid->addValueAtIndex()`).
+        *   **Return Result:** The thread returns the generated `votes_grid` and `ray_length_grid`.
+*   **Collect Results:** The main thread waits for all `std::future` tasks to complete.
+*   **Merge Grids:**
+    *   The `votes_grid` instances are merged using `STL_Grid3D<DataT>::operator+=()`.
+    *   The `ray_length_grid` instances are merged similarly.
+*   **Finalize Grid Properties:**
+    *   `STL_Grid3D<DataT>::setPointCloudPtr()`: Associates input data.
+    *   `STL_Grid3D<DataT>::setGridRayLength()`: Attaches the ray length grid.
+    *   `STL_Grid3D<DataT>::setRealRayValueDivadedByVisit()`: Normalizes ray lengths.
+    *   `grid_3d->computeMinMax()`: Calculates min/max values (method from `STL_Grid3D` or its base `CT_Grid3D`).
+*   **Add Outputs:** The resulting grids are added as output items.
+*   **End Group Loop:** Continues to the next input group if any.
+
 This graph depicts the primary execution flow starting from `ST_STL_PluginEntry`, focusing on the plugin's initialization and the execution of a specific processing step, using `STL_STEPCreateGrid3D` as a representative example.
 
 ### 1. Plugin Loading and Initialization
