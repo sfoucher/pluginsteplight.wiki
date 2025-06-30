@@ -312,66 +312,66 @@ Okay, I've reviewed the `fillPostInputConfigurationDialog` methods for each of t
   * Initialisation de la recherche des maxima:
     * Nombre de points minimum d'un cercle (_minValueForGrid3DMaxima):
       * Type: Integer
-Description: Indiquez le nombre de points minimum qu'un cercle doit avoir pour être considéré comme maxima par l'algorithme de recherche. (Minimum value a grid cell must have to be considered an initial maximum).
+      * Description: Indiquez le nombre de points minimum qu'un cercle doit avoir pour être considéré comme maxima par l'algorithme de recherche. (Minimum value a grid cell must have to be considered an initial maximum).
+      * Range: 1 to 100000
+      * Default: 10
+  * Taille de fenêtre d'analyse des maxima locaux (_grid3DMaximaNeighbourhoodSize):
+    * Type: Integer
+    * Description: Lors de l'initialisation l'algorithme recherche tous les maxima locaux. Si deux maxima sont contenus dans la fenêtre d'analyse le plus grand des deux (ou si ils sont égaux : le premier trouvé) est gardé en mémoire. La valeur indiquée représente le nombre de cellules. Plus cette valeur est grande et plus les maxima seront rassemblés. (Neighborhood size for local maxima detection).
 Range: 1 to 100000
-Default: 10
-Taille de fenêtre d'analyse des maxima locaux (_grid3DMaximaNeighbourhoodSize):
-Type: Integer
-Description: Lors de l'initialisation l'algorithme recherche tous les maxima locaux. Si deux maxima sont contenus dans la fenêtre d'analyse le plus grand des deux (ou si ils sont égaux : le premier trouvé) est gardé en mémoire. La valeur indiquée représente le nombre de cellules. Plus cette valeur est grande et plus les maxima seront rassemblés. (Neighborhood size for local maxima detection).
-Range: 1 to 100000
-Default: 1
-Croissance des contours actifs:
-Vitesse de croissance (_growCoeff):
-Type: Double
-Description: Choix entre vitesse et précision. Augmenter la valeur si vous souhaitez que le traitement aille plus vite cependant il sera moins précis. (Growth speed coefficient).
-Range: 1e-06 to 100
-Decimals: 6
-Default: 1.0
-Angle du cone de recherche (_angleConeRecherche):
-Type: Double
-Description: Angle of the search cone for growing the active contour.
-Unit: [°]
-Range: 5 to 80
-Decimals: 4
-Default: 20.0
-Longueur du cone de recherche (_tailleConeRechercheCm):
-Type: Double
-Description: Length of the search cone.
-Unit: [cm]
-Range: 0.0001 to 99999
-Decimals: 4
-Default: 10.0
-Seuil de fiabilité (_seuilSigmaL1):
-Type: Double
-Description: Représente la fiabilité de la croissance entre 0 et 1. Si le calcul de la fiabilité est inférieur à cette valeur l'algorithme arrête la croissance de la courbe courante. La fiabilité est par exemple réduite lors d'un départ de branchaison. (Reliability threshold for curve growth, 0 to 1).
-Range: 0 to 1
-Decimals: 4
-Default: 0.75
-Optimisation:
-Nombre de pas d'optimisation maximum (_nIterMaxOptim):
-Type: Integer
-Description: Indiquez une valeur forte pour que l'algorithme est assez de temps pour optimiser la forme de la courbe. Evitez une valeur trop forte afin d'arrêtez l'optimisation dans un temps raisonable. (Maximum iterations for curve shape optimization).
+    * Default: 1
+* Croissance des contours actifs:
+  * Vitesse de croissance (_growCoeff):
+    * Type: Double
+    * Description: Choix entre vitesse et précision. Augmenter la valeur si vous souhaitez que le traitement aille plus vite cependant il sera moins précis. (Growth speed coefficient).
+    * Range: 1e-06 to 100
+    * Decimals: 6
+    * Default: 1.0
+  * Angle du cone de recherche (_angleConeRecherche):
+    * Type: Double
+    * Description: Angle of the search cone for growing the active contour.
+    * Unit: [°]
+    * Range: 5 to 80
+    * Decimals: 4
+    * Default: 20.0
+  * Longueur du cone de recherche (_tailleConeRechercheCm):
+    * Type: Double
+    * Description: Length of the search cone.
+    * Unit: [cm]
+    * Range: 0.0001 to 99999
+    * Decimals: 4
+    * Default: 10.0
+  * Seuil de fiabilité (_seuilSigmaL1):
+    * Type: Double
+    * Description: Représente la fiabilité de la croissance entre 0 et 1. Si le calcul de la fiabilité est inférieur à cette valeur l'algorithme arrête la croissance de la courbe courante. La fiabilité est par exemple réduite lors d'un départ de branchaison. (Reliability threshold for curve growth, 0 to 1).
+    * Range: 0 to 1
+    * Decimals: 4
+    * Default: 0.75
+* Optimisation:
+  * Nombre de pas d'optimisation maximum (_nIterMaxOptim):
+    * Type: Integer
+    * Description: Indiquez une valeur forte pour que l'algorithme est assez de temps pour optimiser la forme de la courbe. Evitez une valeur trop forte afin d'arrêtez l'optimisation dans un temps raisonable. (Maximum iterations for curve shape optimization).
 Range: 0 to 99999999
-Default: 1000
-Vitesse d'optimisation (_timeStep):
-Type: Double
-Description: Choix entre vitesse et précision. Augmenter la valeur si vous souhaitez que le traitement aille plus vite cependant il sera moins précis. (Optimization speed/time step).
-Range: 1e-06 to 100
-Decimals: 6
-Default: 0.001
-Seuil de mouvement (_threshGradMove):
-Type: Double
-Description: Représente la différence entre deux optimisations de la courbe. Si cette différence est inférieur au seuil indiqué l'algorithme arrête l'optimisation de la courbe courante. (Movement threshold to stop optimization).
-Range: 0.0000001 to 1
-Decimals: 7
-Default: 0.001
-Recherche de fourches:
-Active (_forkSearchActive):
-Type: Boolean
-Description: Active ou non la recherche de fourches. (Activates/deactivates fork search).
-Default: false
-Nombre de niveau de fourches par arbre (_nForkLevels):
-Type: Integer
-Description: Représente le nombre de niveau de fourches à rechercher par arbre. Un niveau plus élevé peut rendre le calcul incroyablement long dépendamment du nombre de fourches et des fourches potentielles à différents niveaux. (Number of fork levels to search per tree).
-Range: 1 to 3
-Default: 1
+    * Default: 1000
+  * Vitesse d'optimisation (_timeStep):
+    * Type: Double
+    * Description: Choix entre vitesse et précision. Augmenter la valeur si vous souhaitez que le traitement aille plus vite cependant il sera moins précis. (Optimization speed/time step).
+    * Range: 1e-06 to 100
+    * Decimals: 6
+    * Default: 0.001
+  * Seuil de mouvement (_threshGradMove):
+    * Type: Double
+    * Description: Représente la différence entre deux optimisations de la courbe. Si cette différence est inférieur au seuil indiqué l'algorithme arrête l'optimisation de la courbe courante. (Movement threshold to stop optimization).
+    * Range: 0.0000001 to 1
+    * Decimals: 7
+    * Default: 0.001
+* Recherche de fourches:
+  * Active (_forkSearchActive):
+    * Type: Boolean
+    * Description: Active ou non la recherche de fourches. (Activates/deactivates fork search).
+    * Default: false
+  * Nombre de niveau de fourches par arbre (_nForkLevels):
+    * Type: Integer
+    * Description: Représente le nombre de niveau de fourches à rechercher par arbre. Un niveau plus élevé peut rendre le calcul incroyablement long dépendamment du nombre de fourches et des fourches potentielles à différents niveaux. (Number of fork levels to search per tree).
+    * Range: 1 to 3
+    * Default: 1
