@@ -11,4 +11,4 @@ Technical Foundation:
   * Built using C++ and the Qt framework (for plugin architecture and UI elements).
   * Integrates with the Computree framework as its host environment.
   * Utilizes Eigen for linear algebra operations.
-Employs multithreading (e.g., std::thread, OpenMP) for performance optimization in computationally intensive tasks like grid generation.
+Employs multithreading (e.g., std::thread) for performance optimization in computationally intensive tasks like grid generation.
