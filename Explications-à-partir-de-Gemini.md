@@ -23,14 +23,9 @@ It looks like you're working on a plugin, likely for the Computree framework, an
 * _Evidence_: The include #include "opencv2/core/mat.hpp" in stl_grid3d.hpp.
 * _Description_: OpenCV (Open Source Computer Vision Library) is an extensive library for computer vision and machine learning tasks. Here, at least its core module (for cv::Mat-like structures, though it's not directly used in the provided snippet of stl_grid3d.hpp but its inclusion suggests potential use or past use) is being included.
 
-5. **OpenMP (Compiler Support):**
-
-* Evidence: #include <omp.h> in step/stl_stepcreategrid3d.cpp.
-* Description: OpenMP is an API for shared-memory parallel programming. This isn't a library you typically "install" separately in the same way as Qt or OpenCV, but rather a feature that needs to be supported and enabled by your C++ compiler (e.g., via compiler flags like -fopenmp for GCC/Clang).
-
 In summary, to build this plugin, a development environment would need:
 
-A C++ compiler (with OpenMP support).
+A C++ compiler.
 The Computree SDK/development files.
 The Qt development libraries.
 The Eigen library headers.
