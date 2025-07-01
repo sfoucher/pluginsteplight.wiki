@@ -1,6 +1,6 @@
 # Création d'un API pour STL_Grid3D
 
-Le résultat se trouvera ici: 🔖 __ — via [pluginsteplight/PythonStep/README.md at main · sfoucher/pluginsteplight](https://github.com/sfoucher/pluginsteplight/blob/main/PythonStep/README.md) #bookmark
+Le résultat se trouvera ici: 🔖 __ — via [pluginsteplight/PythonStep/README.md at main · sfoucher/pluginsteplight](https://github.com/sfoucher/pluginsteplight/blob/main/PythonStep/README.md) 
 
 I'll help you explore the possibility of creating a Python API using Cython to create an STL_Grid3D object from twoCylinders.txt. Let me first examine the current codebase structure and the STL_Grid3D implementation to understand what would be involved.
 
