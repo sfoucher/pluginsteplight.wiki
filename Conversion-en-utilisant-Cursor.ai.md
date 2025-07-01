@@ -387,6 +387,151 @@ flowchart TD
     R --> S[Process Results]
 ```
 
+I'll analyze the open active contours workflow by examining the relevant files in the pluginsteplight directory.
+
+Read file: pluginsteplight/stl_openactivecontours.h
+Read file: pluginsteplight/stl_openactivecontours.hpp
+Read file: pluginsteplight/stl_openactivecontours.hpp
+Read file: pluginsteplight/stl_openactivecontours.hpp
+Search files...
+Read file: pluginsteplight/step/stl_stepextractcurvesfromgrid3d.cpp
+Based on my analysis of the code, I can explain the workflow that uses open active contours in this plugin. Let me create a comprehensive explanation with a flowchart.
+
+## Open Active Contours Workflow
+
+The open active contours workflow is implemented in the `STL_StepExtractCurvesFromGrid3D` step and uses the `STL_OpenActiveContours` class to extract characteristic curves from 3D grid data. Here's how it works:
+
+### Main Workflow Overview
+
+```mermaid
+flowchart TD
+    A[Input: 3D Grid with filtered data] --> B[Find Local Maxima]
+    B --> C[Create Repulsion Image]
+    C --> D[For each local maximum]
+    D --> E[Initialize Open Active Contour]
+    E --> F[Grow Contour]
+    F --> G{Contour long enough?}
+    G -->|No| H[Delete contour]
+    G -->|Yes| I[Resample contour]
+    I --> J[Mark as repulsive]
+    J --> K[Relax/Optimize contour]
+    K --> L[Final resample]
+    L --> M[Add to results]
+    M --> N{More maxima?}
+    N -->|Yes| D
+    N -->|No| O[Convert to circles]
+    O --> P[Output: Characteristic curves]
+```
+
+### Detailed Process Steps
+
+#### 1. **Local Maxima Detection**
+- Uses `get_local_maximas()` on the 3D grid
+- Finds points with high values that represent potential curve starting points
+- Filters by height constraints (`_minHeightForMaximumSearch`, `_maxHeightForMaximumSearch`)
+
+#### 2. **Repulsion Image Creation**
+- Creates a separate grid to track areas already occupied by contours
+- Prevents multiple contours from growing into the same area
+- Initialized with zeros, marked with repulsion factors when contours are placed
+
+#### 3. **Open Active Contour Initialization**
+```cpp
+STL_OpenActiveContours<int>* curr_snake = new STL_OpenActiveContours<int>(
+    in_Grid3D,           // Source grid
+    repulse_image_ptr,   // Repulsion grid
+    local_maxima,        // Starting point
+    20                   // Search cone size
+);
+```
+
+#### 4. **Contour Growth Process**
+The `grow()` method implements the core growth algorithm:
+
+```mermaid
+flowchart TD
+    A[Start growth] --> B[Update points in image]
+    B --> C[Get growing directions]
+    C --> D{Sigma L1 > threshold?}
+    D -->|Yes| E[Add points at head/tail]
+    E --> F[Update points]
+    F --> G{More iterations?}
+    G -->|Yes| C
+    G -->|No| H[End growth]
+    D -->|No| H
+```
+
+**Key growth parameters:**
+- `_growCoeff`: Growth speed coefficient
+- `_angleConeRecherche`: Maximum angle for growth direction (20°)
+- `_tailleConeRecherche`: Search cone size in pixels
+- `_seuilSigmaL1`: Reliability threshold (0.75)
+
+#### 5. **Direction Calculation**
+The `getGrowingDirections()` method:
+- Calculates growth directions at head and tail
+- Uses cone-based search to find optimal directions
+- Applies gradient energy calculations
+- Considers repulsion from other contours
+
+#### 6. **Contour Optimization (Relaxation)**
+The `relax()` method optimizes the contour shape:
+
+```mermaid
+flowchart TD
+    A[Start relaxation] --> B[Calculate geometric matrix]
+    B --> C[Calculate A+ρI inverse]
+    C --> D[For each iteration]
+    D --> E[Calculate gradient energy]
+    E --> F[Calculate second differential]
+    F --> G[Update point positions]
+    G --> H{Converged?}
+    H -->|No| D
+    H -->|Yes| I[End relaxation]
+```
+
+**Energy terms:**
+- **Alpha (α)**: Controls elasticity (1.5)
+- **Beta (β)**: Controls bending stiffness (1.5) 
+- **Gamma (γ)**: Controls attraction to image maxima (1.3)
+
+#### 7. **Energy Calculations**
+The system uses several energy components:
+
+- **Image Energy**: Attraction to high-value grid points
+- **Internal Energy**: Smoothness and elasticity constraints
+- **Gradient Energy**: Orthogonal component to contour direction
+- **Second Differential**: Curvature-based energy
+
+#### 8. **Resampling and Output**
+- Contours are resampled to maintain consistent point spacing
+- Converted to `CT_Circle` objects for output
+- Added to the result structure as characteristic curves
+
+### Key Features
+
+1. **Multi-threaded computation** using QtConcurrent for gradient calculations
+2. **Cone-based growth** to limit search space and improve performance
+3. **Repulsion mechanism** to prevent contour overlap
+4. **Adaptive resampling** to maintain contour quality
+5. **Convergence-based optimization** with movement thresholds
+
+### Parameters Summary
+
+| Parameter | Purpose | Default Value |
+|-----------|---------|---------------|
+| `_nSnakesMax` | Maximum number of contours | 1 |
+| `_treeHeightMaximum` | Maximum tree height | 30m |
+| `_longueurMin` | Minimum contour length | 1m |
+| `_alpha` | Elasticity coefficient | 1.5 |
+| `_beta` | Bending stiffness | 1.5 |
+| `_gama` | Image attraction | 1.3 |
+| `_growCoeff` | Growth speed | 1.0 |
+| `_angleConeRecherche` | Growth cone angle | 20° |
+| `_seuilSigmaL1` | Reliability threshold | 0.75 |
+
+This workflow effectively extracts characteristic curves (like tree trunks) from 3D point cloud data by growing active contours from local maxima and optimizing their shape based on image energy and internal constraints.
+
 # Création d'un API pour STL_Grid3D
 
 Le résultat se trouvera ici: 🔖 __ — via [pluginsteplight/PythonStep/README.md at main · sfoucher/pluginsteplight](https://github.com/sfoucher/pluginsteplight/blob/main/PythonStep/README.md) 
