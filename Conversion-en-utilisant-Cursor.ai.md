@@ -368,7 +368,7 @@ flowchart TD
     G --> H[Start Beam Traversal]
     
     H --> I[For Each Cell in Beam Path]
-    I --> J[Call Visitor.visit(index, beam)]
+    I --> J[Call Visitor.visit]
     J --> K{Visitor Type?}
     
     K -->|BeamVisitor| L[Add Value to Grid]
