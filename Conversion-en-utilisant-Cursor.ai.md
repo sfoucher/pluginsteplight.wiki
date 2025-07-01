@@ -1,5 +1,3 @@
-# Workflow Explorations
-
 # STL_Grid3D Processing Workflows
 
 *Prompt* : Create flow charts in mermaid format that are explaining the various processing workflows
