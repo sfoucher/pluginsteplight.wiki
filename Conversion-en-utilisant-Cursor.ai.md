@@ -59,6 +59,31 @@ flowchart TD
     style F fill:#fff3e0
     style O fill:#f3e5f5
     style P fill:#f3e5f5
+    
+    click A "https://github.com/sfoucher/pluginsteplight/blob/main/pluginsteplight/step/stl_stepcreategrid3d.cpp#L64" "C++: STL_STEPCreateGrid3D::compute()"
+    click B "https://github.com/sfoucher/pluginsteplight/blob/main/pluginsteplight/step/stl_stepcreategrid3d.cpp#L95-105" "C++: Bounding box calculation"
+    click C "https://github.com/sfoucher/pluginsteplight/blob/main/pluginsteplight/step/stl_stepcreategrid3d.cpp#L107-115" "C++: Grid dimensions"
+    click D "https://github.com/sfoucher/pluginsteplight/blob/main/pluginsteplight/step/stl_stepcreategrid3d.cpp#L117-125" "C++: Grid initialization"
+    click E "https://github.com/sfoucher/pluginsteplight/blob/main/pluginsteplight/step/stl_stepcreategrid3d.cpp#L127-135" "C++: Thread splitting"
+    click F "https://github.com/sfoucher/pluginsteplight/blob/main/pluginsteplight/step/stl_stepcreategrid3d.cpp#L137-175" "C++: Multi-threaded processing"
+    click H "https://github.com/sfoucher/pluginsteplight/blob/main/pluginsteplight/step/stl_stepcreategrid3d.cpp#L140-145" "C++: Point iteration"
+    click I "https://github.com/sfoucher/pluginsteplight/blob/main/pluginsteplight/step/stl_stepcreategrid3d.cpp#L147-150" "C++: Normal normalization"
+    click J "https://github.com/sfoucher/pluginsteplight/blob/main/pluginsteplight/step/stl_stepcreategrid3d.cpp#L152-155" "C++: Beam creation"
+    click K "https://github.com/sfoucher/pluginsteplight/blob/main/pluginsteplight/step/stl_stepcreategrid3d.cpp#L157-160" "C++: Beam 1 (positive normal)"
+    click L "https://github.com/sfoucher/pluginsteplight/blob/main/pluginsteplight/step/stl_stepcreategrid3d.cpp#L162-165" "C++: Beam 2 (negative normal)"
+    click M "https://github.com/sfoucher/pluginsteplight/blob/main/pluginsteplight/stl_grid3dwootraversalalgorithm.cpp#L50" "C++: Woo traversal algorithm"
+    click N "https://github.com/sfoucher/pluginsteplight/blob/main/pluginsteplight/stl_grid3dwootraversalalgorithm.cpp#L50" "C++: Woo traversal algorithm"
+    click O "https://github.com/sfoucher/pluginsteplight/blob/main/pluginsteplight/stl_grid3dbeamvisitor.cpp#L10" "C++: Beam visitor (grid filling)"
+    click P "https://github.com/sfoucher/pluginsteplight/blob/main/pluginsteplight/stl_grid3dbeamvisitor.cpp#L10" "C++: Beam visitor (grid filling)"
+    click Q "https://github.com/sfoucher/pluginsteplight/blob/main/pluginsteplight/stl_grid3dbeamvisitor.cpp#L12" "C++: Grid cell increment"
+    click R "https://github.com/sfoucher/pluginsteplight/blob/main/pluginsteplight/stl_grid3dbeamvisitor.cpp#L12" "C++: Grid cell increment"
+    click S "https://github.com/sfoucher/pluginsteplight/blob/main/pluginsteplight/stl_grid3dwootraversalalgorithm.cpp#L180" "C++: Ray length calculation"
+    click T "https://github.com/sfoucher/pluginsteplight/blob/main/pluginsteplight/stl_grid3dwootraversalalgorithm.cpp#L180" "C++: Ray length calculation"
+    click U "https://github.com/sfoucher/pluginsteplight/blob/main/pluginsteplight/stl_grid3dbeamvisitor.cpp#L12" "C++: Grid value increment"
+    click V "https://github.com/sfoucher/pluginsteplight/blob/main/pluginsteplight/stl_grid3dbeamvisitor.cpp#L12" "C++: Grid value increment"
+    click Z "https://github.com/sfoucher/pluginsteplight/blob/main/pluginsteplight/step/stl_stepcreategrid3d.cpp#L177-195" "C++: Thread result merging"
+    click AA "https://github.com/sfoucher/pluginsteplight/blob/main/pluginsteplight/step/stl_stepcreategrid3d.cpp#L197-205" "C++: Statistics computation"
+    click BB "https://github.com/sfoucher/pluginsteplight/blob/main/pluginsteplight/step/stl_stepcreategrid3d.cpp#L207-225" "C++: Output generation"
 ```
 
 ### Detailed Process Flow
